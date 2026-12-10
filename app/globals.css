@@ -1,0 +1,2414 @@
+/* =========================================
+   MY BODY QODE — GLOBAL CSS (Next.js + Tailwind v4)
+   Tagline: Decode. Optimize. Evolve.
+   Source: MBQ style sheet + brand guidelines
+   ========================================= */
+
+@import "tailwindcss";
+
+
+/* =========================================
+   1. DESIGN TOKENS (raw CSS variables)
+   ========================================= */
+
+:root {
+  /* Brand colours */
+  --mbq-teal: #4ab3b1;
+  --mbq-teal-deep: #2e9690; /* "Health." accent / headings highlight */
+  --mbq-periwinkle: #667bc3;
+  --mbq-purple: #8f4fc8;
+  --mbq-magenta: #a641cf;
+
+  /* Neutrals */
+  --mbq-black: #010101; /* Text */
+  --mbq-ink: #4a4658; /* Secondary text */
+  --mbq-mist: #faf9fd; /* Panels */
+  --mbq-white: #ffffff; /* Background */
+  --mbq-night: #15121c; /* Dark surface */
+
+  /* Signature gradient: Teal → Periwinkle → Purple → Magenta (bottom-left to top-right) */
+  --mbq-gradient: linear-gradient(
+    45deg,
+    #4ab3b1 0%,
+    #667bc3 38%,
+    #8f4fc8 70%,
+    #a641cf 100%
+  );
+
+  /* Semantic colours (light) */
+  --background: var(--mbq-white);
+  --foreground: var(--mbq-black);
+
+  --primary: var(--mbq-purple);
+  --primary-foreground: var(--mbq-white);
+
+  --secondary: var(--mbq-mist);
+  --secondary-foreground: var(--mbq-black);
+
+  --muted: var(--mbq-ink);
+  --border: #e6e3ef; /* soft lavender-grey hairline */
+  --ring: var(--mbq-purple);
+
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --error: #dc2626;
+
+  /* Layout */
+  --container-width: 1200px;
+  --container-padding: 24px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+
+  color-scheme: light;
+
+  --mbq-ink-strong: #1f1b24;
+--mbq-ink-body: #5e5868;
+--mbq-ink-muted: #8a8494;
+--mbq-ink-faint: #9a94a3;
+--mbq-surface: #f7f7f9;
+--mbq-surface-alt: #f4f3f6;
+--mbq-lavender-line: #e4def5;
+
+--mbq-lavender: #b9a7f5;
+--mbq-lavender-light: #c4affb;
+--mbq-lavender-tint: #f5f1fe;
+--mbq-violet-muted: #8b80c4;
+--mbq-ink-deep: #47404f;
+--mbq-ink-soft: #6b6778;
+--mbq-navy: #0a0d1c;
+--mbq-pastel-mint: #d6fffa;
+--mbq-pastel-lemon: #fff894;
+--mbq-pastel-blush: #ffe6e7;
+--mbq-pastel-sky: #cfdaff;
+--mbq-pastel-fog: #f4f4f4;
+--mbq-pastel-fog-deep: #dde2e1;
+  --mbq-lavender-mid: #c9b8f5;
+  --mbq-teal-mist: #e4fffe;
+  --mbq-magenta-deep: #9f41cc;
+}
+
+/* Dark mode: Night surface, Mist text */
+
+
+
+/* =========================================
+   2. TAILWIND THEME (generates utilities)
+   e.g. bg-teal  text-purple  bg-brand-gradient
+        font-display  text-h1  rounded-card
+   ========================================= */
+
+@theme inline {
+  /* --- Brand colours --- */
+  --color-teal: var(--mbq-teal);
+  --color-teal-deep: var(--mbq-teal-deep);
+  --color-periwinkle: var(--mbq-periwinkle);
+  --color-purple: var(--mbq-purple);
+  --color-magenta: var(--mbq-magenta);
+  --font-plex: var(--font-ibm-plex), var(--font-sans);
+
+  /* --- Neutrals --- */
+  --color-black: var(--mbq-black);
+  --color-ink: var(--mbq-ink);
+  --color-mist: var(--mbq-mist);
+  --color-night: var(--mbq-night);
+
+  /* --- Semantic colours (theme-aware) --- */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  --color-ink-strong: var(--mbq-ink-strong);
+--color-ink-body: var(--mbq-ink-body);
+--color-ink-muted: var(--mbq-ink-muted);
+--color-ink-faint: var(--mbq-ink-faint);
+--color-surface: var(--mbq-surface);
+--color-surface-alt: var(--mbq-surface-alt);
+--color-lavender-line: var(--mbq-lavender-line);
+
+--color-lavender: var(--mbq-lavender);
+--color-lavender-light: var(--mbq-lavender-light);
+--color-lavender-tint: var(--mbq-lavender-tint);
+--color-violet-muted: var(--mbq-violet-muted);
+--color-ink-deep: var(--mbq-ink-deep);
+--color-ink-soft: var(--mbq-ink-soft);
+--color-navy: var(--mbq-navy);
+--color-pastel-mint: var(--mbq-pastel-mint);
+--color-pastel-lemon: var(--mbq-pastel-lemon);
+--color-pastel-blush: var(--mbq-pastel-blush);
+--color-pastel-sky: var(--mbq-pastel-sky);
+--color-pastel-fog: var(--mbq-pastel-fog);
+--color-pastel-fog-deep: var(--mbq-pastel-fog-deep);
+  --color-lavender-mid: var(--mbq-lavender-mid);
+  --color-teal-mist: var(--mbq-teal-mist);
+  --color-magenta-deep: var(--mbq-magenta-deep);
+
+  /* --- Fonts (variables come from next/font in layout.tsx) --- */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-tagline: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Type scale (size / line-height from the style sheet) --- */
+  --text-display: 4rem; /* Manrope ExtraBold 64/72 */
+  --text-display--line-height: 4.5rem;
+  --text-h1: 3rem; /* Manrope ExtraBold 48/56 */
+  --text-h1--line-height: 3.5rem;
+  --text-h2: 2.25rem; /* Manrope ExtraBold 36/44 */
+  --text-h2--line-height: 2.75rem;
+  --text-h3: 1.5rem; /* Manrope Bold 24/32 */
+  --text-h3--line-height: 2rem;
+  --text-lead: 1.25rem; /* Inter Regular 20/32 */
+  --text-lead--line-height: 2rem;
+  --text-body: 1rem; /* Inter Regular 16/26 */
+  --text-body--line-height: 1.625rem;
+  --text-caption: 0.8125rem; /* Inter Medium 13/18 */
+  --text-caption--line-height: 1.125rem;
+  --text-tagline: 1.5rem; /* Plus Jakarta Sans Medium Italic 24/32 */
+  --text-tagline--line-height: 2rem;
+
+  /* --- Radius --- */
+  --radius-sm: 8px;
+  --radius-md: 12px; /* buttons, inputs */
+  --radius-lg: 16px; /* swatches, small panels */
+  --radius-xl: 24px; /* cards */
+  --radius-card: 24px;
+  --radius-button: 12px;
+  --radius-input: 12px;
+
+  /* --- Shadows (soft, purple-tinted) --- */
+  --shadow-sm: 0 1px 3px rgba(21, 18, 28, 0.06);
+  --shadow-md: 0 4px 16px rgba(143, 79, 200, 0.1);
+  --shadow-lg: 0 10px 30px rgba(143, 79, 200, 0.14);
+  --shadow-iso-card: 2px 3px 16px color-mix(in srgb, var(--mbq-black) 25%, transparent);
+
+  /* --- Signature gradient → bg-brand-gradient --- */
+  --background-image-brand-gradient: var(--mbq-gradient);
+
+  /* --- Layout --- */
+  --container-page: var(--container-width);
+}
+
+
+/* =========================================
+   3. BASE (reset + element defaults)
+   Wrapped in @layer base so Tailwind utilities can override
+   ========================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.625; /* 26px on 16px */
+
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ---------- Typography ---------- */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem); /* up to 64/72 */
+    font-weight: 800;
+    line-height: 1.125;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem); /* up to 48/56 */
+    font-weight: 800;
+    line-height: 1.1667;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 3.5vw, 2.25rem); /* up to 36/44 */
+    font-weight: 800;
+    line-height: 1.2222;
+    letter-spacing: -0.015em;
+  }
+
+  h4 {
+    font-size: 1.5rem; /* 24/32 */
+    font-weight: 700;
+    line-height: 1.3333;
+  }
+
+  h5 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  h6 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  p {
+    line-height: 1.625;
+    max-width: 75ch; /* body copy: 60–75 characters a line */
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 0.8125rem; /* 13/18 */
+    font-weight: 500;
+    line-height: 1.385;
+  }
+
+  /* ---------- Media ---------- */
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  video {
+    width: 100%;
+  }
+
+  /* ---------- Lists ---------- */
+
+  ul,
+  ol {
+    list-style-position: inside;
+  }
+
+  /* ---------- Buttons ---------- */
+
+  button {
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  /* ---------- Forms ---------- */
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    font: inherit;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input, 12px);
+
+    background: var(--background);
+    color: var(--foreground);
+
+    padding: 14px 16px;
+    outline: none;
+
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+
+  input[aria-invalid="true"],
+  textarea[aria-invalid="true"],
+  select[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.385;
+    color: var(--muted);
+  }
+
+  /* ---------- Table ---------- */
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* ---------- Accessibility ---------- */
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--mbq-purple);
+    color: var(--mbq-white);
+  }
+
+  /* ---------- Scrollbar ---------- */
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cfcbe0;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--mbq-periwinkle);
+  }
+}
+
+
+/* =========================================
+   4. COMPONENTS
+   Brand building blocks from the style sheet.
+   Use as classes, or reproduce with the tokens above.
+   ========================================= */
+
+@layer components {
+
+/* ---------- Scroll reveal (stagger) ---------- */
+.reveal-item {
+  --reveal-duration: 500ms;
+  --reveal-stagger: 90ms;
+  --reveal-distance: 18px;
+
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * var(--reveal-stagger));
+}
+
+.reveal-list.is-visible .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+  /* ---------- Shared soft gradient (Figma: A641CF / B4D2FF / 46B6B6 @ 10%) ---------- */
+.gradient-surface {
+  background:
+    linear-gradient(
+      45deg,
+      rgba(70, 182, 182, 0.1) 0%,
+      rgba(180, 210, 255, 0.1) 50%,
+      rgba(166, 65, 207, 0.1) 100%
+    ),
+    var(--background);
+}
+
+/* ---------- Infinite marquee strip ---------- */
+.marquee {
+  overflow: hidden;
+  background: var(--mbq-surface-alt);
+  border-bottom: 1px solid var(--border);
+  color: var(--mbq-ink-strong);
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: 96px;
+  min-width: 100vw;
+  padding-right: 96px; /* keeps the gap identical across the loop seam */
+  margin: 0;
+  list-style: none;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 0.875rem; /* 14/16 */
+  line-height: 1rem;
+}
+
+.marquee-item strong {
+  font-weight: 700;
+}
+
+.marquee-item span {
+  font-weight: 400;
+}
+
+@keyframes marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+  /* ---------- Hero ---------- */
+
+  .hero-copy {
+    text-align: left;
+    color: var(--mbq-ink);
+  }
+
+  .hero-copy h1 {
+    color: var(--mbq-ink);
+    font-size: clamp(2.5rem, 4vw, 3.25rem); /* 56px max */
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  /* Figma: sub copy is IBM Plex Sans 20/32 (falls back to Inter) */
+  .hero-copy p {
+    font-family: var(--font-ibm-plex), var(--font-sans);
+    font-weight: 400;
+  }
+
+  /* ---------- Quiz card ---------- */
+
+  .quiz-card {
+    width: 100%;
+    max-width: 476px;
+    padding: 32px 36px;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-card);
+    background:
+      linear-gradient(var(--background), var(--background)) padding-box,
+      linear-gradient(180deg, var(--mbq-purple), var(--mbq-teal)) border-box;
+  }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--mbq-ink);
+  }
+
+  .step-badge {
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--secondary);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--mbq-ink);
+  }
+
+  .quiz-progress {
+    height: 8px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  .quiz-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--mbq-teal);
+    transition: width var(--transition-normal);
+  }
+
+  .quiz-question {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--mbq-ink);
+  }
+
+  .quiz-description {
+    margin-top: 2px;
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--mbq-ink);
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .quiz-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 58px;
+    padding: 0 18px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    background: var(--background);
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--mbq-ink);
+    text-align: left;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .quiz-option:hover {
+    border-color: color-mix(in srgb, var(--mbq-teal) 50%, white);
+  }
+
+  .quiz-option[aria-checked="true"] {
+    border-color: var(--mbq-teal);
+    background: color-mix(in srgb, var(--mbq-teal) 12%, white);
+  }
+
+  .quiz-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .quiz-footnote {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--mbq-ink);
+  }
+
+  /* Plain "Step x of y" text: hidden by default, shown only in the Ready section on mobile */
+  .quiz-step-text {
+    display: none;
+  }
+
+  .btn-pill {
+    min-width: 104px;
+    min-height: 46px;
+    border-radius: 999px;
+  }
+
+    /* Header: step badge + the single collapse toggle */
+  .quiz-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quiz-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--mbq-ink);
+    transition: background-color var(--transition-fast);
+  }
+
+  .quiz-toggle:hover {
+    background: var(--secondary);
+  }
+
+  /* Collapsed: just the header + progress bar */
+  .quiz-card.is-collapsed .quiz-progress {
+    margin-bottom: 0;
+  }
+
+  .quiz-card.is-collapsed .quiz-step-text {
+    display: none;
+  }
+
+  /* Buttons in the card: share the row, never clip their label */
+  .quiz-actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 16px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .quiz-actions .btn-pill {
+    min-width: 0;
+  }
+
+  /* ---------- Floating nav (cart + pill + Qodai) ---------- */
+
+  .floating-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .floating-nav--overlap {
+    gap: 0;
+  }
+
+  .floating-nav--overlap .qodai-btn {
+    margin-left: -16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cart-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--mbq-ink);
+    transition: color var(--transition-fast);
+  }
+
+  .cart-btn:hover {
+    color: var(--mbq-purple);
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--mbq-purple);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--mbq-white);
+  }
+
+  /* Floating lavender nav pill */
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 56px;
+    height: 48px;
+    padding-inline: 52px;
+    border-radius: 999px;
+    background: var(--border);
+    font-weight: 600;
+    color: var(--mbq-ink);
+  }
+
+  .nav-pill a {
+    transition: color var(--transition-fast);
+  }
+
+  .nav-pill a:hover {
+    color: var(--mbq-purple);
+  }
+
+  /* Round "Qodai" button with gradient ring */
+  .qodai-btn {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    font-weight: 500;
+    color: var(--foreground);
+    background:
+      linear-gradient(var(--background), var(--background)) padding-box,
+      var(--mbq-gradient) border-box;
+    box-shadow: var(--shadow-md);
+    transition: box-shadow var(--transition-fast);
+  }
+
+  .qodai-btn:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Tilted floating card (quiz) */
+  .card-tilt {
+    transform: rotate(-3deg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* ---------- Hero overrides (Figma "Hero — MBQ") ---------- */
+
+  /* Nav pill: 441 x 78, radius 39, Qodai circle 22px to the right */
+  .hero-nav .floating-nav {
+    gap: 0;
+    width: max-content;
+    max-width: calc(100vw - 40px);
+  }
+
+  .hero-nav .nav-pill {
+    flex: 0 0 auto;
+    width: 441px;
+    max-width: calc(100vw - 140px);
+    height: var(--nav-h, 78px);
+    padding-inline: 52px;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .hero-nav .nav-pill a {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .hero-nav .floating-nav--overlap .qodai-btn {
+    margin-left: 22px;
+    flex: 0 0 auto;
+  }
+
+  /* Shared motion for the first-fold → compact nav swap */
+  .hero-nav {
+    --nav-dur: 560ms;
+    --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Single source of truth: pill and Qodai always share this height */
+    --nav-h: 78px;
+  }
+
+  .hero-nav--compact {
+    --nav-h: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .hero-nav {
+      --nav-h: 64px;
+    }
+
+    .hero-nav--compact {
+      --nav-h: 48px;
+    }
+  }
+
+  /*
+    Cart (Figma 328:1372: 48 x 48, 24px icon, 22px gap to the pill).
+    Hidden on the first fold: collapsed to zero width and tucked behind
+    the pill. When revealed it slides right → left out of the pill while
+    the row re-centres, so there is no pop-in.
+  */
+  .hero-nav .cart-btn {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    margin-right: 22px;
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+      width var(--nav-dur) var(--nav-ease),
+      margin-right var(--nav-dur) var(--nav-ease),
+      transform var(--nav-dur) var(--nav-ease),
+      opacity calc(var(--nav-dur) * 0.6) ease-out,
+      color var(--transition-fast);
+  }
+
+  .hero-nav .cart-btn.cart-btn--hidden {
+    width: 0;
+    margin-right: 0;
+    opacity: 0;
+    transform: translateX(70px); /* 48 + 22: fully behind the pill */
+    pointer-events: none;
+    visibility: hidden;
+    /* keep visible until the slide-out finishes */
+    transition:
+      width var(--nav-dur) var(--nav-ease),
+      margin-right var(--nav-dur) var(--nav-ease),
+      transform var(--nav-dur) var(--nav-ease),
+      opacity calc(var(--nav-dur) * 0.5) ease-in,
+      visibility 0s linear var(--nav-dur);
+  }
+
+  .hero-nav .cart-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-nav .cart-badge {
+    top: -5px;
+    right: -1px;
+    width: 16px;
+    height: 16px;
+    font-family: var(--font-display);
+    font-size: 0.5rem;
+    font-weight: 700;
+  }
+
+  /* Pill sits above the cart so the cart emerges from behind it */
+  .hero-nav .nav-pill {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Animate every property that differs between the two states */
+  .hero-nav .nav-pill,
+  .hero-nav .qodai-btn {
+    transition:
+      height var(--nav-dur) var(--nav-ease),
+      width var(--nav-dur) var(--nav-ease),
+      padding var(--nav-dur) var(--nav-ease),
+      margin var(--nav-dur) var(--nav-ease),
+      border-radius var(--nav-dur) var(--nav-ease),
+      font-size var(--nav-dur) var(--nav-ease),
+      box-shadow var(--transition-fast);
+  }
+
+  /* overflow clip lets the pill shrink to 0 width without links spilling */
+  .hero-nav .nav-pill {
+    overflow: hidden;
+  }
+
+  .hero-nav .nav-pill a {
+    white-space: nowrap;
+    /* on reveal, links fade in once the pill has mostly re-grown */
+    transition:
+      font-size var(--nav-dur) var(--nav-ease),
+      opacity 280ms ease-out 380ms,
+      color var(--transition-fast);
+  }
+
+  .hero-nav .qodai-btn {
+    /* Same height as the pill at every step; a circle on the first fold */
+    height: var(--nav-h, 78px);
+    width: var(--nav-h, 78px);
+    border-radius: 40px; /* >= half the height: circle on the first fold, interpolates to 41px */
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+      height var(--nav-dur) var(--nav-ease),
+      width var(--nav-dur) var(--nav-ease),
+      margin var(--nav-dur) var(--nav-ease),
+      border-width var(--nav-dur) var(--nav-ease),
+      border-radius var(--nav-dur) var(--nav-ease),
+      font-size var(--nav-dur) var(--nav-ease),
+      transform var(--nav-dur) var(--nav-ease),
+      opacity calc(var(--nav-dur) * 0.6) ease-out,
+      box-shadow var(--transition-fast);
+  }
+
+  @media (max-width: 640px) {
+    .hero-nav .nav-pill {
+      padding-inline: 20px;
+    }
+  }
+
+  /* ---------- Compact bottom nav, past the first fold (Figma 328:1372) ---------- */
+  /* Cart 48 | 22 | pill 441 x 48 (padding 57, 14px links) | 22 | Qodai 65 x 48 */
+  .hero-nav--compact .nav-pill {
+    height: var(--nav-h);
+    padding-inline: 57px;
+  }
+
+  .hero-nav--compact .nav-pill a {
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .hero-nav--compact .qodai-btn {
+    width: 65px;
+    height: var(--nav-h);
+    border-radius: 41px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--mbq-ink);
+  }
+
+  @media (max-width: 640px) {
+    .hero-nav--compact .nav-pill {
+      padding-inline: 20px;
+    }
+  }
+
+  /* ---------- Hidden: from the blogs section to the footer ---------- */
+  /*
+    Exact mirror of the reveal: cart, pill and Qodai all move together,
+    starting at 0ms with the same duration (--nav-dur) and curve
+    (--nav-ease). Cart + Qodai slide inward behind the pill while the
+    pill's width collapses to 0 into its centre. The fixed wrapper is
+    centred with translateX(-50%), so the row stays centred as it shrinks.
+  */
+  .hero-nav.hero-nav--hidden {
+    pointer-events: none;
+  }
+
+  .hero-nav--hidden .nav-pill {
+    width: 0;
+    padding-inline: 0;
+    opacity: 0;
+    transition:
+      width var(--nav-dur) var(--nav-ease),
+      padding var(--nav-dur) var(--nav-ease),
+      /* fade only the last sliver so the pill visibly closes to its centre */
+      opacity calc(var(--nav-dur) * 0.35) ease-in calc(var(--nav-dur) * 0.65);
+  }
+
+  .hero-nav--hidden .nav-pill a {
+    opacity: 0;
+    transition: opacity 180ms ease-in;
+  }
+
+  /* Qodai mirrors the cart: slides left, behind the pill, and collapses */
+  .hero-nav--hidden .floating-nav--overlap .qodai-btn {
+    width: 0;
+    margin-left: 0;
+    border-width: 0;
+    opacity: 0;
+    transform: translateX(-60px) scale(0.6);
+    /* same timing as the cart's hide (see .cart-btn--hidden) */
+    transition:
+      width var(--nav-dur) var(--nav-ease),
+      margin var(--nav-dur) var(--nav-ease),
+      border-width var(--nav-dur) var(--nav-ease),
+      transform var(--nav-dur) var(--nav-ease),
+      opacity calc(var(--nav-dur) * 0.5) ease-in;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-nav--hidden .nav-pill,
+    .hero-nav--hidden .nav-pill a,
+    .hero-nav--hidden .floating-nav--overlap .qodai-btn,
+    .hero-nav .nav-pill,
+    .hero-nav .nav-pill a,
+    .hero-nav .qodai-btn,
+    .hero-nav .cart-btn,
+    .hero-nav .cart-btn.cart-btn--hidden {
+      transition: none;
+    }
+  }
+
+  /* Quiz card: borderless, big radius, soft shadow, tilted clockwise */
+  @media (min-width: 1024px) {
+    .hero-card {
+      transform: rotate(3.6deg) translateY(calc(var(--sp, 0) * 300px));
+      transform-origin: top left;
+      transition: transform var(--transition-normal), opacity 500ms ease;
+    }
+
+    /* Hover: card straightens and lifts ("gets up") */
+    .hero-card:hover {
+      transform: rotate(0deg) translateY(calc(-290px + var(--sp, 0) * 300px));
+    }
+  }
+
+  .hero-card .quiz-card {
+    max-width: none;
+    padding: 40px 44px 56px;
+    border: 0;
+    border-radius: 40px;
+    background: linear-gradient(90deg, #ffffff 94%, #dff4f3 100%);
+    box-shadow:
+      0 30px 80px rgba(46, 150, 144, 0.16),
+      0 8px 24px rgba(21, 18, 28, 0.06);
+  }
+
+    /* Desktop: the preview is taller than the visible hero area, so the card
+     scrolls inside itself instead of being clipped by the hero edge. */
+  @media (min-width: 1024px) {
+    .hero-card .quiz-card {
+      max-height: 640px;
+      overflow-y: auto;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .hero-copy h1 {
+    font-size: 2.375rem;   /* 38px, matches Figma */
+    line-height: 2.75rem;  /* 44px */
+    font-weight: 700;
+  }
+
+    .hero-card {
+      width: 100%;
+      margin: -40px 0 0 30%;  /* starts 30% in, overlaps the photo, runs off the right edge */
+    }
+
+    .hero-card .quiz-card {
+      padding: 28px 24px 40px;
+      border-radius: 32px;
+    }
+  }
+
+  .hero-card .step-badge,
+  .hero-card .quiz-footnote {
+    display: none;
+  }
+
+  /* Chevron at the right of the card title */
+  /* .hero-card .quiz-header::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a4658' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  } */
+
+  /* Scroll-driven exit: backdrop rises + fades as you scroll (see --sp in Hero) */
+  .hero-copy {
+    transform: translateY(calc(var(--sp, 0) * -160px));
+    opacity: calc(1 - var(--sp, 0) * 1.1);
+  }
+
+  /*
+    Load-in sequence: title + photo together, description, then quiz card.
+    Each uses `backwards` fill and a `from`-only keyframe, so the element
+    holds its hidden state during the delay and then settles into its
+    normal styles. That keeps the scroll-driven --sp transform/opacity
+    and the card's hover transform untouched. `translate` is used (not
+    `transform`) so it composes with those existing transforms.
+  */
+  .hero-copy h1,
+  .hero-copy p,
+  .hero-photo,
+  .hero-card {
+    animation: hero-rise var(--hero-in-dur, 1100ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Title + photo start together; description 0.4s later; card 0.8s after the photo starts */
+  .hero-copy h1 {
+    animation-delay: 0ms;
+  }
+
+  .hero-copy p {
+    animation-delay: 400ms;
+  }
+
+  .hero-photo {
+    animation-name: hero-rise-photo;
+    animation-delay: 0ms;
+    animation-duration: 1300ms;
+  }
+
+  .hero-card {
+    animation-delay: 800ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-copy h1,
+    .hero-copy p,
+    .hero-photo,
+    .hero-card {
+      animation: none;
+    }
+  }
+
+  /* ---------- Test kits (cards + popup) ---------- */
+
+  .kit-body {
+    font-family: var(--font-ibm-plex), var(--font-sans);
+    font-weight: 400;
+    color: var(--mbq-ink-soft);
+  }
+
+  .kit-card {
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .kit-card:hover {
+    border-color: var(--mbq-purple);
+    box-shadow: var(--shadow-md);
+  }
+
+  .kit-modal {
+    border: 1.5px solid transparent;
+    border-radius: 36px;
+    background:
+      linear-gradient(var(--background), var(--background)) padding-box,
+      linear-gradient(180deg, var(--mbq-purple), var(--mbq-teal)) border-box;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* ---------- Trusted by leaders (BBPWKHAS) ---------- */
+
+  .bbp-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--mbq-teal-deep);
+  }
+
+  .bbp-logo {
+    display: grid;
+    place-items: center;
+    width: 150px;
+    height: 52px;
+    background: var(--border);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    color: var(--mbq-ink);
+  }
+
+  .bbp-logo img {
+    max-width: 80%;
+    max-height: 70%;
+    object-fit: contain;
+  }
+
+  /* Slider: native scroll + snap, drag with mouse, 4th card peeks out */
+  .bbp-track {
+    display: flex;
+    gap: 24px;
+    margin-right: -56px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bbp-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bbp-track.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .bbp-card {
+    display: flex;
+    flex: 0 0 min(384px, 85vw);
+    flex-direction: column;
+    min-height: 150px;
+    padding: 24px;
+    border: 2px solid var(--mbq-lavender); /* lavender, same as the Test Kits cards */
+    border-radius: 8px;
+    background: var(--background);
+    scroll-snap-align: start;
+    transition: border-color var(--transition-fast);
+  }
+
+  /* Clicked: border switches to the Test Kits hover purple */
+  .bbp-card[aria-pressed="true"] {
+    border-color: var(--mbq-purple);
+  }
+
+  .bbp-quote {
+    flex: 1;
+    font-family: var(--font-ibm-plex), var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    color: var(--mbq-ink);
+  }
+
+  .bbp-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .bbp-avatar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border: 1px solid #b7b4c2;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .bbp-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bbp-name {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.125rem;
+    color: var(--mbq-ink);
+  }
+
+  .bbp-place {
+    margin-top: 2px;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: #7a7688;
+  }
+
+  /* ---------- Founder story ---------- */
+
+  .founder-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 72px;
+  }
+
+  .founder-photo {
+    position: relative;
+    flex: none;
+    width: 320px;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .founder-photo img {
+    object-fit: cover;
+    object-position: 45% 0;
+    transform: scale(1.1);
+    transform-origin: 45% 0;
+  }
+
+  .founder-copy {
+    flex: 1;
+    min-width: 0;
+    padding-top: 8px;
+    font-family: var(--font-display);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.625rem; /* 26px */
+    color: var(--mbq-ink);
+  }
+
+  .founder-copy h2 {
+    font-size: 1.875rem; /* 30px */
+    font-weight: 700;
+    line-height: 2.25rem;
+    color: var(--mbq-ink);
+    text-wrap: wrap;
+  }
+
+  .founder-copy h3 {
+    margin-top: 28px;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 700;
+    line-height: 2rem;
+    letter-spacing: -0.01em;
+    color: var(--mbq-ink);
+  }
+
+  .founder-copy p {
+    max-width: none;
+    line-height: 1.625rem;
+  }
+
+  .founder-copy h2 + p {
+    margin-top: 20px;
+  }
+
+  .founder-copy h3 + p {
+    margin-top: 12px;
+  }
+
+  .founder-copy p + p {
+    margin-top: 16px;
+  }
+
+  .founder-copy strong {
+    font-weight: 700;
+  }
+
+  .founder-brand {
+    font-weight: 700;
+    color: var(--mbq-teal-deep);
+  }
+
+  .founder-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 92px;
+  }
+
+  .founder-card {
+    min-height: 154px;
+    padding: 24px;
+    border: 1.5px solid var(--mbq-lavender); /* lavender, same as the Test Kits cards */
+    border-radius: 8px;
+    background: var(--background);
+  }
+
+  .founder-card h3 {
+    font-size: 1.125rem; /* 18px */
+    font-weight: 700;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    color: var(--mbq-ink);
+  }
+
+  .founder-card p {
+    max-width: none;
+    margin-top: 12px;
+    font-family: var(--font-ibm-plex), var(--font-sans);
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.375rem;
+    color: var(--mbq-ink-soft);
+  }
+
+  @media (max-width: 1023px) {
+    .founder-row {
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .founder-photo {
+      width: 240px;
+      height: 240px;
+    }
+
+    .founder-copy {
+      padding-top: 0;
+    }
+
+    .founder-copy h2 {
+      font-size: 1.625rem;
+      line-height: 2rem;
+    }
+
+    .founder-copy h3 {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+
+    .founder-cards {
+      grid-template-columns: 1fr;
+      margin-top: 48px;
+    }
+  }
+
+  /* ---------- What is MyBodyQode ---------- */
+
+  .wmbq-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 72px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wmbq-pills li {
+    display: inline-flex;
+    align-items: center;
+    height: 41px;
+    padding: 0 21px;
+    border: 1px solid #8f8c99;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    color: var(--mbq-ink);
+  }
+
+  .wmbq-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: min(1160px, calc(100vw - 40px));
+    margin-top: 32px;
+  }
+
+  .wmbq-card {
+    height: 132px;
+    padding: 17px 22px;
+    border: 2px solid var(--mbq-lavender); /* lavender, same as the Test Kits cards */
+    border-radius: 8px;
+    background: var(--background);
+  }
+
+  .wmbq-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.125rem; /* 18px */
+    font-weight: 700;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    color: var(--mbq-ink);
+  }
+
+  @media (max-width: 768px) {
+    .wmbq-pills {
+      margin-top: 40px;
+    }
+
+    .wmbq-cards {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .wmbq-card {
+      height: auto;
+      min-height: 96px;
+    }
+  }
+
+  /* ---------- Ready to know your Qode ---------- */
+
+  .ready-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .ready-copy h2 {
+    font-size: 2.125rem; /* 34px */
+    font-weight: 700;
+    line-height: 2.5625rem;
+    color: var(--mbq-ink);
+    text-wrap: wrap;
+  }
+
+  .ready-copy ul {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ready-copy li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.625rem;
+    color: var(--mbq-ink);
+  }
+
+  .ready-copy li svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--mbq-teal-deep);
+  }
+
+  .ready-card {
+    flex: none;
+    width: 476px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 1023px) {
+    .ready-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+    }
+
+    .ready-copy {
+      text-align: center;
+    }
+
+   .ready-copy h2 {
+  font-size: 1.875rem;   /* was 1.5rem */
+  line-height: 2.25rem;  /* was 1.875rem */
+  letter-spacing: 0;     /* NEW */
+}
+
+    .ready-copy h2 span {
+      display: block; /* "Qode?" on its own line */
+    }
+
+    .ready-copy ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 12px;
+      margin-top: 12px;
+    }
+
+  .ready-copy li {
+  gap: 6px;
+  font-family: var(--font-sans);  /* NEW */
+  font-size: 0.875rem;            /* was 0.75rem */
+  font-weight: 500;               /* NEW */
+  line-height: 1;                 /* was 1.25rem */
+}
+
+    .ready-card {
+      width: 100%;
+      max-width: 476px;
+      margin-inline: auto;
+    }
+
+    /* Quiz card in this section: Figma mobile spec */
+    .ready-card .quiz-card {
+      max-width: none;
+      padding: 20px;
+      border: 1.5px solid var(--mbq-lavender-line);   
+      border-radius: 24px;
+      background: var(--background);
+      box-shadow: 0 8px 24px rgba(74, 69, 89, 0.12);
+    }
+
+   .ready-card .quiz-header {
+  margin-bottom: 14px;
+  font-size: 1rem;     /* was 0.8125rem */
+  font-weight: 700;    /* NEW */
+  line-height: 1;      /* NEW */
+}
+
+    /* .ready-card .quiz-header::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a4658' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    } */
+
+    .ready-card .step-badge {
+      display: none;
+    }
+
+    .ready-card .quiz-step-text {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.6875rem;
+      line-height: 1rem;
+      color: var(--mbq-ink);
+    }
+
+    .ready-card .quiz-progress {
+      margin-bottom: 8px;
+    }
+
+.ready-card .quiz-question {
+  font-size: 1.375rem;   /* was 1.125rem */
+  line-height: 1.75rem;  /* was 1.5rem */
+}
+
+    .ready-card .quiz-description {
+      margin-bottom: 14px;
+      font-size: 0.8125rem;
+    }
+
+    .ready-card .quiz-options {
+      margin-top: 0;
+      gap: 8px;
+    }
+
+  .ready-card .quiz-option {
+  min-height: 53px;       /* was 37px */
+  padding: 15px 16px;     /* was 0 12px */
+  border-width: 1.5px;
+  border-radius: 14px;    /* was 10px */
+  font-size: 0.8125rem;
+}
+
+.ready-card .quiz-option:not([aria-checked="true"]) {
+  border-color: var(--mbq-lavender-line);
+}
+
+    .ready-card .quiz-actions .btn {
+      width: auto;
+    }
+
+    .ready-card .quiz-footnote {
+      margin-top: 14px;
+      font-size: 0.6875rem;
+    }
+  }
+
+  /* ---------- Layout ---------- */
+
+  .container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+  }
+
+  .section {
+    padding-block: clamp(60px, 8vw, 120px);
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 48px;
+    padding: 0 28px;
+
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-button, 12px);
+
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  /* "Get started" — solid purple */
+  .btn-primary {
+    background: var(--mbq-purple);
+    border-color: var(--mbq-purple);
+    color: var(--mbq-white);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--mbq-purple) 88%, black);
+    border-color: color-mix(in srgb, var(--mbq-purple) 88%, black);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* "Learn more" — purple outline */
+  .btn-secondary {
+    background: var(--background);
+    border-color: var(--mbq-purple);
+    color: var(--mbq-purple);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--mbq-mist);
+  }
+
+  /* Gradient CTA (use sparingly: one per view) */
+  .btn-gradient {
+    background: var(--mbq-gradient);
+    color: var(--mbq-white);
+  }
+
+  .btn-gradient:hover:not(:disabled) {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* ---------- Card ---------- */
+
+  .card {
+    background: var(--secondary); /* Mist */
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card, 24px);
+    padding: 32px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mbq-purple);
+  }
+
+  /* ---------- Links ---------- */
+
+  .link {
+    font-weight: 500;
+    color: var(--mbq-purple);
+    transition: color var(--transition-fast);
+  }
+
+  .link:hover {
+    color: var(--mbq-magenta);
+  }
+
+  /* ---------- Brand type ---------- */
+
+  .tagline {
+    font-family: var(--font-tagline);
+    font-size: 1.5rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.3333;
+  }
+
+  .caption {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.385;
+  }
+
+  /* ---------- Signature gradient helpers ---------- */
+
+  .gradient-rule {
+    height: 4px;
+    width: 100%;
+    background-image: linear-gradient(
+      90deg,
+      #4ab3b1 0%,
+      #667bc3 38%,
+      #8f4fc8 70%,
+      #a641cf 100%
+    );
+  }
+
+  .gradient-text {
+    background: var(--mbq-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Text on Teal must be black; on Periwinkle/Purple/Magenta must be white */
+  .on-teal {
+    background: var(--mbq-teal);
+    color: var(--mbq-black);
+  }
+
+  .on-periwinkle {
+    background: var(--mbq-periwinkle);
+    color: var(--mbq-white);
+  }
+
+  .on-purple {
+    background: var(--mbq-purple);
+    color: var(--mbq-white);
+  }
+
+  .on-magenta {
+    background: var(--mbq-magenta);
+    color: var(--mbq-white);
+  }
+
+  /* ---------- Logo clear-space & min-size ---------- */
+
+  .logo {
+    min-width: 140px; /* digital minimum */
+    padding: 1em; /* set font-size to the "Q" height for clear space */
+  }
+}
+
+
+/* =========================================
+   5. UTILITIES
+   ========================================= */
+
+@layer utilities {
+  .no-scroll {
+    overflow: hidden;
+  }
+}
+
+
+/* =========================================
+   6. RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 20px;
+  }
+
+  body {
+    font-size: 0.9375rem;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 16px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   7. REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-pill {
+    gap: 20px;
+    padding-inline: 24px;
+  }
+  .qodai-btn {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@keyframes wyg-ring {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes wyg-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.wyg-ring {
+  stroke-dashoffset: 100;
+  animation: wyg-ring var(--wyg-duration, 5s) linear forwards;
+}
+
+.wyg-fade {
+  animation: wyg-fade 400ms ease both;
+}
+
+/* Hero load-in. `from` only: the end state is the element's own styles. */
+@keyframes hero-rise {
+  from { opacity: 0; translate: 0 28px; }
+}
+
+@keyframes hero-rise-photo {
+  from { opacity: 0; translate: 0 48px; scale: 0.97; }
+}
+
+/* Users who prefer reduced motion: no autoplay */
+@media (prefers-reduced-motion: reduce) {
+  .wyg-ring { animation: none !important; }
+}
+
+@media (max-width: 1023px) {
+  .marquee {
+    margin-top: 0;            /* no gap: strip sits right at the hero's bottom edge */
+    position: sticky;
+    top: 64px;                /* = your mobile header height, adjust to match */
+    z-index: 30;              /* below the header (z-50), above the page */
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-clip {
+    overflow-x: clip;
+    clip-path: inset(0 0 calc(var(--cp, 0) * (var(--card-drop, 420px) + 700px) * -1) 0);
+  }
+
+  .hero-card {
+    transform-origin: top left;
+    transform:
+      translate(calc(var(--cp, 0) * -30%), calc(var(--cp, 0) * var(--card-drop, 420px)))
+      rotate(calc(4deg * (1 - var(--cp, 0))));
+  }
+}
+
+/* =========================================
+   8. BLOG ARTICLE BODY (Figma: blog article)
+   ========================================= */
+
+@layer components {
+  .blog-prose {
+     font-family: var(--font-ibm-plex), var(--font-sans);
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.375rem; /* 22px */
+    color: var(--mbq-ink);
+  }
+
+  .blog-prose p {
+    max-width: none; /* override the global 75ch */
+    margin: 0 0 0.75rem;
+  }
+
+  .blog-prose h2,
+  .blog-prose h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-wrap: wrap;
+    color: var(--mbq-ink);
+  }
+
+  .blog-prose h2 {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.75rem;
+  }
+
+  .blog-prose h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.5rem;
+  }
+
+  .blog-prose > :first-child {
+    margin-top: 0;
+  }
+
+  .blog-prose ul,
+  .blog-prose ol {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+    list-style-position: outside; /* global base sets "inside" */
+  }
+
+  .blog-prose ul {
+    list-style-type: disc;
+  }
+
+  .blog-prose ol {
+    list-style-type: decimal;
+  }
+
+  .blog-prose li {
+    margin-bottom: 0.375rem;
+    padding-left: 0.25rem;
+  }
+
+  .blog-prose li::marker {
+    color: var(--mbq-teal); /* teal bullets from Figma */
+  }
+
+  .blog-prose strong {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .blog-prose a {
+    color: var(--mbq-purple);
+    text-decoration: underline;
+  }
+
+  .blog-prose blockquote {
+    margin: 1rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--mbq-purple);
+  }
+
+  .blog-prose figure {
+    margin: 1.5rem 0;
+  }
+}
+
+
+/* Quiz card: mobile type from Figma "Find Your Qode - Popup (Mobile)" */
+@media (max-width: 1023px) {
+  /* Header: Space Grotesk Bold 16 */
+  .hero-card .quiz-header,
+  .ready-card .quiz-header {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--mbq-ink);
+  }
+
+  /* "Step 1 of 4": Inter Medium 13, 70% */
+  .hero-card .quiz-step-text,
+  .ready-card .quiz-step-text {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    color: color-mix(in srgb, var(--mbq-ink) 70%, transparent);
+  }
+
+  /* Question: Space Grotesk Bold 22 / 28 */
+  .hero-card .quiz-question,
+  .ready-card .quiz-question {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+    letter-spacing: 0;
+  }
+
+  /* Description / intro: Space Grotesk Medium 16, 80% */
+  .hero-card .quiz-description,
+  .ready-card .quiz-description {
+    margin-bottom: 14px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: color-mix(in srgb, var(--mbq-ink) 80%, transparent);
+  }
+
+  /* Options: Space Grotesk Bold 16, padding 15/16, radius 14, border 1.5 #E4DEF5 */
+  .hero-card .quiz-options,
+  .ready-card .quiz-options {
+    margin-top: 0;
+    gap: 8px;
+  }
+
+  .hero-card .quiz-option,
+  .ready-card .quiz-option {
+    min-height: 53px;
+    padding: 15px 16px;
+    border: 1.5px solid var(--mbq-lavender-line);
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+  }
+
+  .hero-card .quiz-option[aria-checked="true"],
+  .ready-card .quiz-option[aria-checked="true"] {
+    border-color: var(--mbq-teal);
+  }
+
+  /* Progress bar spacing */
+  .hero-card .quiz-progress,
+  .ready-card .quiz-progress {
+    margin-bottom: 8px;
+  }
+}
+
+/* Bottom nav (mobile): everything is sized to fit a 320px screen */
+@media (max-width: 640px) {
+  .hero-nav {
+    width: auto;
+    max-width: calc(100vw - 16px);
+  }
+
+  .hero-nav .floating-nav {
+    width: auto;
+    max-width: 100%;
+    justify-content: center;
+  }
+
+  /* Pill: shrinks to its content, small padding and gap */
+  .hero-nav:not(.hero-nav--hidden) .nav-pill {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding-inline: 12px;
+    gap: 10px;
+    justify-content: space-evenly;
+  }
+
+  .hero-nav:not(.hero-nav--hidden) .nav-pill a {
+    font-size: 0.6875rem; /* 11px */
+  }
+
+  /* Cart: 40px with an 8px gap */
+  .hero-nav .cart-btn:not(.cart-btn--hidden) {
+    width: 40px;
+    height: 40px;
+    margin-right: 8px;
+  }
+
+  /* Qodai: 52px wide with an 8px gap */
+  .hero-nav:not(.hero-nav--hidden) .floating-nav--overlap .qodai-btn,
+  .hero-nav--compact:not(.hero-nav--hidden) .floating-nav--overlap .qodai-btn {
+    flex: 0 0 auto;
+    width: 52px;
+    margin-left: 8px;
+    font-size: 0.75rem;
+  }
+}
+
+/* 361px and up (most phones): a little more room */
+@media (min-width: 361px) and (max-width: 640px) {
+  .hero-nav:not(.hero-nav--hidden) .nav-pill {
+    padding-inline: 14px;
+    gap: 14px;
+  }
+
+  .hero-nav:not(.hero-nav--hidden) .nav-pill a {
+    font-size: 0.75rem; /* 12px */
+  }
+
+  .hero-nav:not(.hero-nav--hidden) .floating-nav--overlap .qodai-btn,
+  .hero-nav--compact:not(.hero-nav--hidden) .floating-nav--overlap .qodai-btn {
+    width: 60px;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* As the card leaves the hero, give back the space it was holding */
+  .hero-clip {
+    margin-bottom: calc(var(--cp, 0) * var(--card-h, 0px) * -1);
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-clip {
+    /* always leave room below for the card's shadow, then open up as it scrolls */
+    clip-path: inset(
+      0 0 calc((var(--cp, 0) * (var(--card-drop, 420px) + 700px) + 160px) * -1) 0
+    );
+  }
+}
+
+/* Hero: "Health." with a flowing brand gradient */
+.health-gradient {
+  color: var(--mbq-teal-deep); /* fallback if background-clip isn't supported */
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .health-gradient {
+    /* Starts and ends on the same colour so the loop has no visible jump */
+    background-image: linear-gradient(
+      90deg,
+      var(--mbq-teal-deep) 0%,
+      var(--mbq-purple) 33%,
+      var(--mbq-magenta) 66%,
+      var(--mbq-teal-deep) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: health-flow 4s linear infinite;
+  }
+}
+
+@keyframes health-flow {
+  to { background-position: 200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .health-gradient { animation: none; }
+}
+
+/* ---------- Bottom nav: Qodai left, cart right ---------- */
+
+/* base overlap (used outside the hero too): Qodai tucks under the pill's left edge */
+.floating-nav--overlap .qodai-btn {
+  margin-left: 0;
+  margin-right: -16px;
+}
+
+/* hero: Qodai | 22px | pill | 22px | cart */
+.hero-nav .floating-nav--overlap .qodai-btn {
+  margin-left: 0;
+  margin-right: 22px;
+}
+
+.hero-nav .cart-btn {
+  margin-right: 0;
+  margin-left: 22px;
+  transition:
+    width var(--nav-dur) var(--nav-ease),
+    margin-left var(--nav-dur) var(--nav-ease),
+    transform var(--nav-dur) var(--nav-ease),
+    opacity calc(var(--nav-dur) * 0.6) ease-out,
+    color var(--transition-fast);
+}
+
+/* cart hidden: tucks behind the pill, now from the right side */
+.hero-nav .cart-btn.cart-btn--hidden {
+  margin-left: 0;
+  margin-right: 0;
+  transform: translateX(-70px);
+  transition:
+    width var(--nav-dur) var(--nav-ease),
+    margin-left var(--nav-dur) var(--nav-ease),
+    transform var(--nav-dur) var(--nav-ease),
+    opacity calc(var(--nav-dur) * 0.5) ease-in,
+    visibility 0s linear var(--nav-dur);
+}
+
+/* whole nav collapsing: Qodai slides right, behind the pill */
+.hero-nav--hidden .floating-nav--overlap .qodai-btn {
+  margin-right: 0;
+  transform: translateX(60px) scale(0.6);
+}
+
+/* mobile (≤640px) */
+@media (max-width: 640px) {
+  .hero-nav .cart-btn:not(.cart-btn--hidden) {
+    margin-right: 0;
+    margin-left: 8px;
+  }
+
+  .hero-nav:not(.hero-nav--hidden) .floating-nav--overlap .qodai-btn,
+  .hero-nav--compact:not(.hero-nav--hidden) .floating-nav--overlap .qodai-btn {
+    margin-left: 0;
+    margin-right: 8px;
+  }
+}
+
+/* ---------- Qode card: reveal + cursor tilt ---------- */
+
+/* Tilt (desktop with a mouse only) */
+.qode-card {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 150ms ease-out;
+  will-change: transform;
+}
+
+@media (hover: none) {
+  .qode-card { transform: none; }
+}
+
+/* Rise-in when it appears */
+.qode-card-inner {
+  animation: qode-card-in 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes qode-card-in {
+  from { opacity: 0; transform: translateY(32px) rotate(-3deg) scale(0.95); }
+}
+
+/* Loading shimmer */
+.qode-skeleton {
+  background: linear-gradient(110deg, #f4f3f6 30%, #e4def5 50%, #f4f3f6 70%);
+  background-size: 200% 100%;
+  animation: qode-skeleton 1.2s linear infinite;
+}
+
+@keyframes qode-skeleton {
+  to { background-position: -200% 0; }
+}
+
+/* Light sweep once the image has loaded */
+.qode-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+  transform: translateX(-120%);
+}
+
+.qode-card-inner.is-loaded .qode-shine {
+  animation: qode-shine 1.4s ease-out 500ms 1 forwards;
+}
+
+@keyframes qode-shine {
+  to { transform: translateX(120%); }
+}

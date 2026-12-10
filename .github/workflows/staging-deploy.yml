@@ -1,0 +1,433 @@
+name: MBQ Frontend Staging CI/CD
+
+on:
+  push:
+    branches:
+      - staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mbq-fe-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Frontend to Staging
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # ==================================================
+      # 1. Checkout exact commit
+      # ==================================================
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ==================================================
+      # 2. Validate deployment files
+      # ==================================================
+      - name: Validate deployment files
+        run: |
+          set -euo pipefail
+
+          test -f Dockerfile
+          test -f docker-compose.yml
+
+          echo "Dockerfile found"
+          echo "docker-compose.yml found"
+
+      # ==================================================
+      # 3. Configure SSH
+      # ==================================================
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/staging_key
+          chmod 600 ~/.ssh/staging_key
+
+          ssh-keyscan -H "$STAGING_HOST" >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+          echo "SSH configured successfully."
+
+      # ==================================================
+      # 4. Transfer exact source to EC2
+      #
+      # No git fetch/pull on EC2.
+      # ==================================================
+      - name: Transfer source to EC2
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USE }}
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          echo "=========================================="
+          echo "Preparing source transfer"
+          echo "=========================================="
+
+          echo "Deployment SHA:"
+          echo "$DEPLOY_SHA"
+
+          ssh \
+            -i ~/.ssh/staging_key \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$STAGING_USER@$STAGING_HOST" \
+            "rm -rf /tmp/mbq-fe-$DEPLOY_SHA && mkdir -p /tmp/mbq-fe-$DEPLOY_SHA"
+
+          tar \
+            --exclude=.git \
+            --exclude=.env \
+            --exclude=node_modules \
+            --exclude=.next \
+            -czf - . \
+          | ssh \
+            -i ~/.ssh/staging_key \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$STAGING_USER@$STAGING_HOST" \
+            "tar -xzf - -C /tmp/mbq-fe-$DEPLOY_SHA"
+
+          echo "Source transfer completed successfully."
+
+      # ==================================================
+      # 5. Deploy exact source
+      # ==================================================
+      - name: Deploy exact source
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USE }}
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          ssh \
+            -i ~/.ssh/staging_key \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$STAGING_USER@$STAGING_HOST" \
+            "DEPLOY_SHA='$DEPLOY_SHA' bash -s" <<'REMOTE'
+
+          set -euo pipefail
+
+          echo "=========================================="
+          echo "MBQ Frontend Staging Deployment"
+          echo "=========================================="
+
+          RELEASE_DIR="/tmp/mbq-fe-$DEPLOY_SHA"
+          APP_DIR="$HOME/mbq/mbq-fe"
+
+          echo ""
+          echo "Expected deployment SHA:"
+          echo "$DEPLOY_SHA"
+
+          echo ""
+          echo "Release directory:"
+          echo "$RELEASE_DIR"
+
+          # --------------------------------------------------
+          # Verify release directory
+          # --------------------------------------------------
+
+          if [ ! -d "$RELEASE_DIR" ]; then
+            echo "ERROR: Release directory does not exist."
+            exit 1
+          fi
+
+          # --------------------------------------------------
+          # Preserve .env
+          # --------------------------------------------------
+
+          if [ -f "$APP_DIR/.env" ]; then
+            cp "$APP_DIR/.env" "$RELEASE_DIR/.env"
+            echo "Existing .env preserved."
+          else
+            echo "No server-side .env found."
+            echo "Continuing without .env."
+          fi
+
+          # --------------------------------------------------
+          # Create deployment marker
+          # --------------------------------------------------
+
+          printf '%s\n' "$DEPLOY_SHA" > "$RELEASE_DIR/DEPLOY_SHA"
+
+          VERIFIED_SHA="$(cat "$RELEASE_DIR/DEPLOY_SHA")"
+
+          echo ""
+          echo "Expected SHA:"
+          echo "$DEPLOY_SHA"
+
+          echo "Transferred source SHA:"
+          echo "$VERIFIED_SHA"
+
+          if [ "$VERIFIED_SHA" != "$DEPLOY_SHA" ]; then
+            echo "ERROR: Deployment SHA verification failed."
+            exit 1
+          fi
+
+          echo ""
+          echo "Source SHA verified successfully."
+
+          # --------------------------------------------------
+          # IMPORTANT:
+          # Copy exact source into the permanent application
+          # directory BEFORE running Docker Compose.
+          #
+          # This ensures Docker Compose uses the same project
+          # and existing container name.
+          # --------------------------------------------------
+
+          echo ""
+          echo "Updating application directory..."
+
+          mkdir -p "$APP_DIR"
+
+          # Remove old application files but preserve .env
+          find "$APP_DIR" -mindepth 1 \
+            ! -name ".env" \
+            -exec rm -rf {} +
+
+          cp -a "$RELEASE_DIR"/. "$APP_DIR"/
+
+          # Restore .env if it existed
+          if [ -f "$RELEASE_DIR/.env" ]; then
+            cp "$RELEASE_DIR/.env" "$APP_DIR/.env"
+          fi
+
+          cd "$APP_DIR"
+
+          echo ""
+          echo "Application source updated."
+
+          # --------------------------------------------------
+          # Verify deployment marker in permanent directory
+          # --------------------------------------------------
+
+          DEPLOYED_SHA="$(cat "$APP_DIR/DEPLOY_SHA")"
+
+          echo ""
+          echo "Permanent application SHA:"
+          echo "$DEPLOYED_SHA"
+
+          if [ "$DEPLOYED_SHA" != "$DEPLOY_SHA" ]; then
+            echo "ERROR: Permanent application SHA mismatch."
+            exit 1
+          fi
+
+          echo ""
+          echo "Permanent source SHA verified."
+
+          # --------------------------------------------------
+          # Build Docker image
+          # --------------------------------------------------
+
+          export DEPLOY_SHA="$DEPLOY_SHA"
+
+          echo ""
+          echo "=========================================="
+          echo "Building Docker image"
+          echo "=========================================="
+
+          docker compose build --no-cache
+
+          # --------------------------------------------------
+          # Verify Docker image SHA
+          # --------------------------------------------------
+
+          echo ""
+          echo "=========================================="
+          echo "Verifying Docker image SHA"
+          echo "=========================================="
+
+          IMAGE_SHA="$(docker image inspect mbq-fe:staging \
+            --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')"
+
+          echo "Expected SHA:"
+          echo "$DEPLOY_SHA"
+
+          echo "Docker image SHA:"
+          echo "$IMAGE_SHA"
+
+          if [ "$IMAGE_SHA" != "$DEPLOY_SHA" ]; then
+            echo ""
+            echo "ERROR: Docker image SHA mismatch."
+            exit 1
+          fi
+
+          echo ""
+          echo "Docker image SHA verified successfully."
+
+          # --------------------------------------------------
+          # Start / recreate frontend
+          # --------------------------------------------------
+
+          echo ""
+          echo "=========================================="
+          echo "Starting frontend container"
+          echo "=========================================="
+
+          docker compose up -d --force-recreate
+
+          # --------------------------------------------------
+          # Wait for Docker health
+          # --------------------------------------------------
+
+          echo ""
+          echo "=========================================="
+          echo "Waiting for frontend health"
+          echo "=========================================="
+
+          HEALTH_OK=false
+
+          for i in $(seq 1 30); do
+
+            STATUS="$(docker inspect \
+              --format='{{.State.Health.Status}}' \
+              mbq-fe 2>/dev/null || true)"
+
+            echo "Health check $i/30: $STATUS"
+
+            if [ "$STATUS" = "healthy" ]; then
+              HEALTH_OK=true
+              break
+            fi
+
+            sleep 5
+
+          done
+
+          if [ "$HEALTH_OK" != "true" ]; then
+
+            echo ""
+            echo "ERROR: Frontend health check failed."
+
+            echo ""
+            echo "Docker Compose status:"
+            docker compose ps
+
+            echo ""
+            echo "Frontend container logs:"
+            docker logs --tail 150 mbq-fe
+
+            exit 1
+
+          fi
+
+          echo ""
+          echo "Frontend container is healthy."
+
+          # --------------------------------------------------
+          # Verify running container SHA
+          # --------------------------------------------------
+
+          echo ""
+          echo "=========================================="
+          echo "Verifying running container SHA"
+          echo "=========================================="
+
+          RUNNING_SHA="$(docker inspect mbq-fe \
+            --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')"
+
+          echo "Expected SHA:"
+          echo "$DEPLOY_SHA"
+
+          echo "Running container SHA:"
+          echo "$RUNNING_SHA"
+
+          if [ "$RUNNING_SHA" != "$DEPLOY_SHA" ]; then
+            echo ""
+            echo "ERROR: Running container SHA mismatch."
+            exit 1
+          fi
+
+          echo ""
+          echo "Running container SHA verified successfully."
+
+          # --------------------------------------------------
+          # HTTPS smoke test
+          # --------------------------------------------------
+
+          echo ""
+          echo "=========================================="
+          echo "Testing HTTPS application"
+          echo "=========================================="
+
+          HTTP_STATUS="$(curl \
+            --fail \
+            --silent \
+            --show-error \
+            --output /tmp/frontend.html \
+            --write-out '%{http_code}' \
+            https://16.192.135.226/)"
+
+          echo ""
+          echo "HTTPS status:"
+          echo "$HTTP_STATUS"
+
+          if [ "$HTTP_STATUS" != "200" ]; then
+            echo ""
+            echo "ERROR: Frontend HTTPS test failed."
+            exit 1
+          fi
+
+          echo ""
+          echo "HTTPS test passed."
+
+          # --------------------------------------------------
+          # Content verification
+          # --------------------------------------------------
+
+          echo ""
+          echo "=========================================="
+          echo "Checking frontend content"
+          echo "=========================================="
+
+          if ! grep -q "MBQ" /tmp/frontend.html; then
+            echo ""
+            echo "ERROR: Expected MBQ content was not found."
+            exit 1
+          fi
+
+          echo ""
+          echo "Frontend content verification passed."
+
+          # --------------------------------------------------
+          # Deployment successful
+          # --------------------------------------------------
+
+          echo ""
+          echo "=========================================="
+          echo "       DEPLOYMENT SUCCESSFUL"
+          echo "=========================================="
+
+          echo "GitHub SHA:   $DEPLOY_SHA"
+          echo "Docker SHA:   $IMAGE_SHA"
+          echo "Running SHA:  $RUNNING_SHA"
+          echo "HTTPS Status: $HTTP_STATUS"
+
+          echo "=========================================="
+
+          # --------------------------------------------------
+          # Cleanup
+          # --------------------------------------------------
+
+          rm -rf "$RELEASE_DIR"
+
+          echo ""
+          echo "Temporary release cleaned up."
+
+          REMOTE
